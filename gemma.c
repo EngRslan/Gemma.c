@@ -6798,7 +6798,8 @@ static InjectData new_turn(GemmaModel *model, bool allow_mm, ChatContext *ctx) {
 
     spos = jctx->nids;
     jctx->ids[jctx->nids++] = tok->sot; /* <start_of_turn> */
-    encode(tok, "user\n", strlen("user\n"), jctx->ids, spos, &jctx->nids);
+    encode(tok, "user\n", strlen("user\n"), jctx->ids, jctx->nids,
+           &jctx->nids);
     epos = jctx->nids;
 
     ctx->state = 1;
